@@ -1,0 +1,12 @@
+{
+    "files.associations": {
+        "*.page-template": "vue",
+        "*.layout-template": "vue",
+        "*.vue": "vue",
+        "*.gen": "vue",
+        "*.arb": "json",
+        "task.h": "c",
+        "freertos.h": "c",
+        "freertosconfig.h": "c"
+    }
+}

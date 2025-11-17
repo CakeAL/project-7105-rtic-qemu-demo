@@ -1,0 +1,4 @@
+/target
+.DS_Store
+.idea
+c_project/build/gcc/output/*

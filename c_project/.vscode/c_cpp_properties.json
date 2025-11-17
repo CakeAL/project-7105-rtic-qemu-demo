@@ -1,0 +1,20 @@
+{
+    "configurations": [
+        {
+            "name": "Mac",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/Users/cakeal/Desktop/vsc/FreeRTOS/FreeRTOS/Source/include",
+                "/Users/cakeal/Desktop/vsc/FreeRTOS/FreeRTOS/Source/portable/GCC/ARM_CM3",
+                "/Users/cakeal/Desktop/vsc/FreeRTOS/FreeRTOS/Demo/ThirdParty/Partner-Supported-Demos/AVR_Dx_Atmel_Studio/RTOSDemo/TraceRecorder/include",
+                "/Users/cakeal/Desktop/vsc/FreeRTOS/FreeRTOS/Demo/Common/include"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/clang",
+            "cStandard": "c17",
+            "cppStandard": "c++14",
+            "intelliSenseMode": "macos-clang-arm64"
+        }
+    ],
+    "version": 4
+}

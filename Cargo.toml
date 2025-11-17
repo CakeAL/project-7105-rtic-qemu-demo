@@ -1,0 +1,6 @@
+[package]
+name = "project-7105-FreeRTOS-rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
