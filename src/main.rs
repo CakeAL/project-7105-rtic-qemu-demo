@@ -1,42 +1,44 @@
 #![no_main]
 #![no_std]
 
-use panic_rtt_target as _;
+use core::fmt::Write;
+use panic_halt as _;
 use rtic::app;
-use rtt_target::{rprintln, rtt_init_print};
-use systick_monotonic::{fugit::Duration, Systick};
-use cortex_m_semihosting::hprintln;
+use rtic_monotonics::systick::prelude::*;
+
+systick_monotonic!(Mono, 1000);
 
 #[app(device = stm32f3xx_hal::pac, peripherals = true, dispatchers = [SPI1])]
 mod app {
     use super::*;
 
     #[shared]
-    struct Shared {}
+    struct Shared {
+        uart: pl011_qemu::PL011<pl011_qemu::UART1>,
+    }
 
     #[local]
     struct Local {}
 
-    #[monotonic(binds = SysTick, default = true)]
-    type MonoTimer = Systick<1000>; // 1kHz tick
-
     #[init]
-    fn init(cx: init::Context) -> (Shared, Local, init::Monotonics) {
-        rtt_init_print!();
-        rprintln!("RTIC minimal example started");
-        hprintln!("init");
-        let mono = Systick::new(cx.core.SYST, 8_000_000); // 假设 8 MHz
+    fn init(cx: init::Context) -> (Shared, Local) {
+        // init UART
+        let mut uart = pl011_qemu::PL011::new(pl011_qemu::UART1::take().unwrap());
 
+        Mono::start(cx.core.SYST, 8_000_000);
         // 启动定时任务
-        print_task::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();
-
-        (Shared {}, Local {}, init::Monotonics(mono))
+        writeln!(uart, "Hello, world!").unwrap();
+        print_task::spawn().unwrap();
+        (Shared { uart }, Local {})
     }
 
-    #[task]
-    fn print_task(_cx: print_task::Context) {
-        rprintln!("Hello from RTIC every second!");
-        hprintln!("Second");
-        print_task::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();
+    #[task(shared = [uart])]
+    async fn print_task(mut _cx: print_task::Context) {
+        loop {
+            _cx.shared.uart.lock(|uart| {
+                writeln!(uart, "Tick 😋").unwrap();
+            });
+            Mono::delay(1000.millis()).await;
+        }
     }
 }
