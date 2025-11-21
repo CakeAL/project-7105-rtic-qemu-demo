@@ -1,14 +1,15 @@
 [package]
-name = "project-7105-FreeRTOS-rust"
+name = "project-7105-rtic-qemu-demo"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 rtic = { version = "2", features = ["thumbv7-backend"] }
 rtic-monotonics = { version = "2", features = ["cortex-m-systick"] }
+rtic-sync = "1.4.0"
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
-embedded-hal = "0.2.7"
-panic-halt = "0.2"
+embedded-hal = "1.0.0"
+panic-halt = "1.0"
 pl011_qemu = "0.2.0"
 
 [dependencies.stm32f3xx-hal]
@@ -16,7 +17,7 @@ features = ["stm32f303xc", "rt"]
 version = "0.10.0"
 
 [[bin]]
-name = "project-7105-embassy-demo"
+name = "project-7105-rtic-qemu-demo"
 path = "src/main.rs"
 test = false
 doctest = false
